@@ -81,9 +81,10 @@ pnpm lint
 npx serve .         # then open demo/index.html
 ```
 
-`demo/index.html` uses `data-demo="true"` (offline mock). To try it against a
-local backend, remove `data-demo` and set `data-site-id` to a real company's
-site id. The API/socket bases are injected at build time from this
+- `demo/index.html` runs the offline mock (`data-demo="true"`, scripted replies).
+- `demo/index.html?siteId=YOUR_SITE_ID` talks to the real backend as that
+  company's visitor. Copy the site id from **Dashboard → Widget & Site**.
+  Rebuild (`pnpm build` or `pnpm watch`) after changing `src/`. The API/socket bases are injected at build time from this
 repository's `.env` (`PULSEDESK_API_BASE`, `PULSEDESK_SOCKET_BASE`).
 
 ## Conventions followed (matching the main repo)
